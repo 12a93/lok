@@ -1,0 +1,15 @@
+{
+  "name": "china-observer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node start.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4"
+  }
+}

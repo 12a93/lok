@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111e">
+  <meta name="description" content="在一张中国地图上观察全国要闻、自然灾害、交通、经济和 A 股。">
+  <title>中国观察者 · CHINA OBSERVER</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/vendor/leaflet.js" defer></script>
+  <script src="/main.js" type="module"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#home" aria-label="中国观察者首页">
+        <img src="/mark.svg" alt="" width="37" height="37">
+        <span><strong>中国观察者</strong><small>CHINA OBSERVER</small></span>
+      </a>
+      <nav aria-label="网站导航">
+        <a href="#home" data-nav="home" aria-current="page">总览</a>
+        <a href="#news" data-nav="news">新闻中心</a>
+        <a href="#disasters" data-nav="disasters">灾害监测</a>
+        <a href="#traffic" data-nav="traffic">交通观察</a>
+        <a href="#economy" data-nav="economy">经济观察</a>
+        <a href="#stocks" data-nav="stocks">A 股分析</a>
+      </nav>
+      <a class="ai-link" href="#ai" data-nav="ai"><i data-icon="spark"></i>AI 智能分析</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="home-view">
+      <section class="intro">
+        <div>
+          <div class="eyebrow"><span></span> 全国观测</div>
+          <h1>全国态势总览</h1>
+          <p>从一张地图出发，了解各地正在发生的事。</p>
+        </div>
+        <div class="intro-actions">
+          <div class="clock"><i data-icon="clock"></i><div><small>北京时间</small><time id="clock">--:--:--</time></div></div>
+          <button id="refresh" class="button" type="button"><i data-icon="refresh"></i>刷新数据</button>
+        </div>
+      </section>
+      <section class="dashboard" aria-label="中国地图和事件动态">
+        <article class="panel map-panel">
+          <header class="panel-head">
+            <div class="panel-title"><span class="icon-box"><i data-icon="map"></i></span><h2>中国电子地图</h2></div>
+            <div class="map-actions">
+              <select id="province" aria-label="省级行政区"><option value="">全国范围</option></select>
+              <button id="basemap" class="button" type="button" aria-pressed="false"><i data-icon="layers"></i>道路底图</button>
+            </div>
+          </header>
+          <div class="map-stage">
+            <div id="map" aria-label="中国行政区划交互地图"></div>
+            <div class="map-scope"><span></span><strong id="scope">全国范围</strong><small id="scope-mode">行政区划</small></div>
+            <div id="map-controls" class="map-controls" aria-label="地图工具">
+              <button id="zoom-in" type="button" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
+              <button id="zoom-out" type="button" aria-label="缩小" title="缩小"><i data-icon="minus"></i></button>
+              <button id="reset-map" type="button" aria-label="返回全国" title="返回全国"><i data-icon="target"></i></button>
+            </div>
+            <div id="region-card" class="region-card" hidden></div>
+            <div id="map-message" class="map-message" role="status" hidden></div>
+          </div>
+          <footer class="map-foot">
+            <div id="layers" class="legend" aria-label="事件地图图层"></div>
+            <a href="https://datav.aliyun.com/tools/atlas/" target="_blank" rel="noopener noreferrer">区划来源 · 阿里云 DataV</a>
+          </footer>
+        </article>
+        <aside class="panel activity">
+          <header class="panel-head">
+            <div class="panel-title"><span class="icon-box"><i data-icon="activity"></i></span><h2>事件动态</h2></div>
+            <span id="feed-state" class="status" role="status"><span></span>查询中</span>
+          </header>
+          <div id="event-tabs" class="tabs" aria-label="事件筛选"></div>
+          <div id="events" class="events" aria-live="polite"><p class="empty">正在查询来源记录…</p></div>
+          <footer class="activity-foot"><span id="event-count">正在获取</span><a href="#disasters">灾害监测 <i data-icon="arrow"></i></a></footer>
+        </aside>
+      </section>
+      <section class="market" aria-labelledby="market-heading">
+        <div class="section-head">
+          <div class="panel-title"><span class="icon-box"><i data-icon="trend"></i></span><h2 id="market-heading">市场快照</h2></div>
+          <a href="#stocks">进入 A 股分析 <i data-icon="arrow"></i></a>
+        </div>
+        <div id="market-cards" class="market-cards"></div>
+      </section>
+      <section class="market" aria-labelledby="topics-heading">
+        <div class="section-head"><div class="panel-title"><span class="icon-box"><i data-icon="grid"></i></span><h2 id="topics-heading">观察专题</h2></div></div>
+        <div id="topic-cards" class="topic-cards"></div>
+      </section>
+    </div>
+    <section id="page" hidden></section>
+    <footer class="site-foot"><span>中国观察者 · CHINA OBSERVER</span><span id="last-sync">等待数据同步</span></footer>
+  </main>
+</body>
+</html>
+
